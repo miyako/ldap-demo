@@ -173,8 +173,8 @@ def main() -> int:
     done, entries = client.search(base, 2, equality_filter("objectClass",
                                                            "inetOrgPerson"),
                                   ["cn"])
-    check("server size limit truncates (4)",
-          done == 4 and len(entries) == status["sizeLimit"],
+    check("unlimited search returns every entry",
+          done == 0 and len(entries) == status["entries"],
           f"code={done} entries={len(entries)}")
 
     done, entries = client.search(base, 2, equality_filter("objectClass",

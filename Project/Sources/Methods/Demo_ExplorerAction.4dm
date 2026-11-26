@@ -23,7 +23,7 @@ Case of
 		$result:=$ldap.probe()
 		If ($result.ok)
 			Form.statusText:="Probe ok — the fixture answered over "+Form.dropUri.list[Form.dropUri.index]
-			Demo_Log($result.value)
+			Demo_Log(Demo_CleanText($result.value))
 		Else
 			Form.statusText:="Probe failed — "+Demo_DescribeResult($result)
 			Demo_Log(Demo_DescribeResult($result))
@@ -32,8 +32,8 @@ Case of
 	: ($name="btnWhoami")
 		$result:=$ldap.whoami()
 		If ($result.ok)
-			Form.statusText:="The server sees: "+$result.value
-			Demo_Log("whoami → "+$result.value)
+			Form.statusText:="The server sees: "+Demo_CleanText($result.value)
+			Demo_Log("whoami → "+Demo_CleanText($result.value))
 		Else
 			Form.statusText:="whoami failed — "+Demo_DescribeResult($result)
 			Demo_Log(Demo_DescribeResult($result))
@@ -69,14 +69,22 @@ Case of
 		If (Form.attr="")
 			Demo_Log("modify needs an attribute name")
 		Else
-			$result:=$ldap.modify(Form.dn; New object("add"; New object(Form.attr; Form.value)))
-			Demo_Log("modify "+Form.dn+" ("+Form.attr+" += "+Form.value+") → "+Demo_DescribeResult($result))
+			// replace, not add: the add button just wrote this very value, so
+			// adding it again would only demonstrate error 20
+			$result:=$ldap.modify(Form.dn; New object("replace"; \
+				New object(Form.attr; Form.value+" (edited)")))
+			Demo_Log("modify "+Form.dn+" ("+Form.attr+" := "+Form.value+" (edited)) → "+\
+				Demo_DescribeResult($result))
 			Form.statusText:="Modify — "+Demo_DescribeResult($result)
 		End if
 
 	: ($name="btnRename")
 		$result:=$ldap.rename(Form.dn; Form.newRdn)
-		Demo_Log("rename "+Form.dn+" → "+Demo_DescribeResult($result))
+		If ($result.ok)
+			// follow the rename: later compare/delete must target the new DN
+			Form.dn:=Form.newRdn+Substring(Form.dn; Position(","; Form.dn))
+		End if
+		Demo_Log("rename → "+Demo_DescribeResult($result))
 		Form.statusText:="Rename — "+Demo_DescribeResult($result)
 
 	: ($name="btnDelete")
@@ -114,20 +122,20 @@ Case of
 	: ($name="errConnection")
 		Demo_AtlasCase("dead port"; Formula(cs.ldap.LDAP.new(\
 			New object("uri"; "ldaps://localhost:1"; \
-			"caCert"; Form.caCert; "connectTimeout"; 2)).whoami()))
+			"caCert"; Demo_CaCertText; "connectTimeout"; 2)).whoami()))
 
 	: ($name="errAuth")
 		Demo_AtlasCase("wrong password"; Formula(cs.ldap.LDAP.new(\
 			New object("uri"; Demo_Choice(New collection(\
 			"ldaps://localhost:1636"; "ldap://localhost:1389"); Form.dropUri.index); \
-			"caCert"; Form.caCert; "bindDN"; Form.bindDN; \
+			"caCert"; Demo_CaCertText; "bindDN"; Form.bindDN; \
 			"password"; "not-the-password")).whoami()))
 
 	: ($name="errRights")
 		Demo_AtlasCase("anonymous add"; Formula(cs.ldap.LDAP.new(\
 			New object("uri"; Demo_Choice(New collection(\
 			"ldaps://localhost:1636"; "ldap://localhost:1389"); Form.dropUri.index); \
-			"caCert"; Form.caCert; "mech"; "anonymous")).add(\
+			"caCert"; Demo_CaCertText; "mech"; "anonymous")).add(\
 			"CN=No Chance,OU=Scratch,"+Form.base; New object("cn"; "No Chance"; "sn"; "Scratch"))))
 
 	: ($name="errExists")
@@ -136,8 +144,8 @@ Case of
 			New object("cn"; "Alice Anderson"; "sn"; "Anderson"))))
 
 	: ($name="errLimit")
-		Demo_AtlasCase("server size limit"; Formula($ldap.search(Form.base; "(objectClass=*)"; \
-			{scope: "sub"; attributes: ["dn"]})))
+		Demo_AtlasCase("size limit (client)"; Formula($ldap.search(Form.base; "(objectClass=*)"; \
+			{scope: "sub"; attributes: ["dn"]; sizeLimit: 4})))
 
 	: ($name="btnClear")
 		Form.log:=""

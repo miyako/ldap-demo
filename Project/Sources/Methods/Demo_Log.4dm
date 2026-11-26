@@ -12,6 +12,6 @@ End if
 
 Form.log:=Form.log+"["+Time string(Current time)+"] "+$text+"\n"
 
-While (Form.log.length>8000)
+While (Length(Form.log)>8000)
 	Form.log:=Substring(Form.log; Position("\n"; Form.log)+1)
 End while

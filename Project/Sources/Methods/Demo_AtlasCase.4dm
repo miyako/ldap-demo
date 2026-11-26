@@ -19,11 +19,7 @@ End if
 If ($result.ok)
 	$line:=$title+" → unexpectedly succeeded"
 Else
-	$line:=$title+" → "+$result.error.code
-	If (Value type($result.error.resultCode)=Is longint)
-		$line:=$line+" (resultCode "+String($result.error.resultCode)+")"
-	End if
-	$line:=$line+" — "+$result.error.message
+	$line:=$title+" → "+Demo_DescribeResult($result)
 End if
 
 Form.atlas:=Form.atlas+$line+"\n"

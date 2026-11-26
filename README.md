@@ -63,7 +63,7 @@ Python 3.9 以降があればよく、追加パッケージは不要です（標
 1. **Probe** — 接続と証明書の検証だけを行う最小コール。
 2. **Who am I** — バインド済みアイデンティティの表示。
 3. **Search** — フィルタ `(objectClass=inetOrgPerson)`、scope、sizeLimit を変えて実行。
-   sizeLimit を 3 以下にすると、サーバ側の上限（4）との組み合わせで結果コード 4 を観察できます。
+   sizeLimit を 3 にすると、マッチ件数（8）より小さいクライアント側上限として結果コード 4 を観察できます。
 4. **書き込み** — Scratch エントリの追加・属性変更・RDN 変更・削除・compare。
    ボタンごとにログと結果がフォーム内に表示されます。
 5. **Failure atlas** — 存在するエントリの追加（ldap/68）、匿名書き込み（ldap/50）、
@@ -80,7 +80,7 @@ Python 3.9 以降があればよく、追加パッケージは不要です（標
 - `Project/Sources/Methods/Demo_AtlasCase.4dm` — 失敗アトラスの各ケースは
   `Formula(...)` として渡された 4D コードを実行し、結果を分類して表示します。
 - `tools/ldap-fixture/ldap_fixture.py` — 標準ライブラリのみのインメモリ LDAP v3 サーバ。
-  BER のエンコード/デコード、ldaps・StartTLS、sizeLimit 4、パスワード変更 EXOP の拒否を実装しています。
+  BER のエンコード/デコード、ldaps・StartTLS、クライアント側 sizeLimit、パスワード変更 EXOP の拒否を実装しています。
 - `tools/run_smoke.py` — フィクスチャの起動、tool4d の実行、19 case のレポート検証までを自動化します。
 
 ### テスト
@@ -156,8 +156,8 @@ filter/DN escaping, DN parsing, and a one-click LDAP-injection payload showing
 `escapeFilter()` neutralising `*)(objectClass=*))((|(`.
 
 The **LDAP Explorer** talks to the fixture: Probe (connection + certificate check),
-Who am I, Search (vary filter, scope and sizeLimit — a limit at or below the
-server's own limit of 4 surfaces result code 4), the write round trip on a
+Who am I, Search (vary filter, scope and sizeLimit — a client limit below the
+number of matches surfaces result code 4), the write round trip on a
 scratch entry, and the failure atlas: existing-entry add (ldap/68), anonymous
 write (ldap/50), wrong password (authentication), dead port (connection),
 broken filter (usage) and password modify (refused by component policy, `unsupported`).
@@ -171,7 +171,7 @@ broken filter (usage) and password modify (refused by component policy, `unsuppo
 - `Demo_AtlasCase.4dm` runs each atlas case from a `Formula(...)` and appends the
   classification to the form.
 - `tools/ldap-fixture/ldap_fixture.py` is an in-memory LDAP v3 server (stdlib only):
-  BER codec, ldaps and StartTLS, a size limit of 4, and a refused password-modify EXOP.
+  BER codec, ldaps and StartTLS, a configurable size limit, and a refused password-modify EXOP.
 - `tools/run_smoke.py` starts the fixture, runs `LdapDemoTest` under tool4d and
   checks the 19-case report.
 

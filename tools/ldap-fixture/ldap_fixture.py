@@ -818,11 +818,13 @@ def parse_filter(tag: int, content: bytes) -> FilterNode:
 # ---------------------------------------------------------------- server ----
 class FixtureServer:
     def __init__(self, host: str, plain_port: int, tls_port: int,
-                 size_limit: int = 4) -> None:
+                 size_limit: int = 100) -> None:
         self.host = host
         self.plain_port = plain_port
         self.tls_port = tls_port
-        self.size_limit = size_limit  # small on purpose: paging is visible
+        # high by default so the demo's plain searches succeed; pass
+        # --size-limit to watch a server-side limit truncate a search
+        self.size_limit = size_limit
         self.directory = Directory()
         self.tls_context: ssl.SSLContext | None = None
         self.stop_event = threading.Event()
@@ -924,7 +926,7 @@ def main() -> int:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--plain-port", type=int, default=LDAP_PORT_PLAIN)
     parser.add_argument("--tls-port", type=int, default=LDAP_PORT_TLS)
-    parser.add_argument("--size-limit", type=int, default=4,
+    parser.add_argument("--size-limit", type=int, default=100,
                         help="server size limit for unpaginated searches")
     parser.add_argument("--status", help="write a status JSON to this path")
     parser.add_argument("--stop", action="store_true", help="stop a running fixture")

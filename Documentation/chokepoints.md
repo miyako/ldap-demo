@@ -106,3 +106,52 @@ is likely to bite the next project.
     duplicated trailing `def main()` that raised `SystemExit("not implemented
     yet")` — unreachable because the first `main` blocks in `serve_forever()`,
     but a landmine for anyone reordering the file.
+
+21. **GUI runs find bugs tool4d cannot.** tool4d never parses form-path
+    methods, so a 19/19 headless smoke coexisted with five real bugs that only
+    fired when the forms ran under the 4D IDE: a `Folder(Get 4D folder(...))`
+    platform-path crash in `On Load`, `Text.length` member access, a bare
+    `Demo_FixtureCertPath` call misread as a syntax problem, an atlas case
+    passing a certificate *path* where PEM text is required, and a default
+    search doomed by the fixture's own server-side size limit. Budget a real
+    GUI pass for any form-driven demo; the smoke's coverage ends at the
+    project boundary.
+
+22. **`Get 4D folder(Database folder)` returns HFS platform syntax, and the
+    one-argument `Folder(...)` constructor accepts POSIX only.** Convert with
+    `Folder(...; fk platform path)`. The error surfaces as "A valid posix path
+    was expected" — and `Folder(path)` inside a form method can raise it as a
+    modal dialog that blocks the whole window.
+
+23. **Text values have no `.length` member.** `Form.log.length` compiles
+    unnoticed but raises "Object or Collection Expected" at runtime (tool4d
+    reports the same spot as a recursion error). Use the `Length(...)` command.
+    `.length` is valid on Collections and Objects only.
+
+24. **`For each` over a collection of collections with a Text loop variable
+    raises error 54 ("Argument types are incompatible").** `parseDN()` returns
+    a collection of RDNs where each RDN is itself a collection of
+    `{type, value}` pairs; the loop variable must be typed to match the items.
+    A `.length` check passes while the iteration fails — assert structure, not
+    just cardinality.
+
+25. **A runtime error in a form-context loop surfaces as a modal dialog with
+    no Accessibility tree; with a local `ON ERR CALL` handler installed the
+    same failure left the form process hung instead.** OCR of a window
+    screenshot (`screencapture -l<WID>` + Vision) was the only way to read
+    these dialogs. `kill -9` is needed to stop a dialog-blocked 4D instance;
+    SIGTERM is ignored.
+
+26. **A fixture-side server limit of 4 broke the demo's default search** (any
+    search with more matches than the server limit fails regardless of the
+    client's request). The fixture now defaults its server limit high and the
+    atlas demos the *client-side* `sizeLimit` option instead — which is also
+    what the component actually controls.
+
+27. **The component's error messages can repeat the classification and echo
+    the CLI's stderr on a second line** (`"ldap: X\nldap: X"`). Demo display
+    code dedupes the `code: ` prefix and keeps the first line only.
+
+28. **`run_smoke.py` stops the fixture when it exits** — a GUI session started
+    right after a smoke run inherits a dead fixture and every operation
+    classifies as `connection`. Restart the fixture between the two.

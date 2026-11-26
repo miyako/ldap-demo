@@ -428,7 +428,7 @@
 				},
 				"errLimit": {
 					"type": "button",
-					"text": "Server size limit (4)",
+					"text": "Size limit (4)",
 					"top": 422,
 					"left": 756,
 					"width": 220,

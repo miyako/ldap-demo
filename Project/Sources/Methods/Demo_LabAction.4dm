@@ -9,7 +9,8 @@
 var $ldap : cs.ldap.LDAP
 var $result : Object
 var $rdns : Collection
-var $rdn : Text
+var $rdn : Collection
+var $at : Object
 var $lines : Text
 
 $ldap:=cs.ldap.LDAP.new(New object)
@@ -45,8 +46,13 @@ Case of
 	: ($name="btnParse")
 		$rdns:=$ldap.parseDN(Form.parseDn)
 		$lines:="parseDN(\""+Form.parseDn+"\")\n"
+		// parseDN returns a collection of RDNs; each RDN is itself a
+		// collection of {type, value} attribute pairs (multi-valued RDNs)
 		For each ($rdn; $rdns)
-			$lines:=$lines+"    "+$rdn+"\n"
+			For each ($at; $rdn)
+				$lines:=$lines+"    "+$at.type+"="+$at.value
+			End for each
+			$lines:=$lines+"\n"
 		End for each
 		Form.dnText:=$lines
 		Demo_Log("parsed "+String($rdns.length)+" RDNs")

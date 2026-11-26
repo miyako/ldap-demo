@@ -47,7 +47,9 @@ LdapDemoCheck($report; "buildDN escapes the RDN value"; \
 
 $rdns:=cs.ldap.LDAP.new(New object).parseDN("CN=Smith\\, John,OU=Users,DC=corp")
 LdapDemoCheck($report; "parseDN returns three RDNs"; \
-	(Value type($rdns)=Is collection) & ($rdns.length=3); \
+	(Value type($rdns)=Is collection) & ($rdns.length=3) \
+	& (Value type($rdns[0])=Is collection) & ($rdns[0].length=1) \
+	& ($rdns[0][0].type="CN") & ($rdns[0][0].value="Smith, John"); \
 	"got: "+JSON Stringify($rdns))
 
 
@@ -70,11 +72,11 @@ LdapDemoCheck($report; "whoami returns the bound identity"; \
 	$result.ok & (Position("CN=Demo Admin"; $result.value)>0); \
 	Demo_DescribeResult($result))
 
-// the fixture's own size limit (4) must surface as resultCode 4; the
-// component returns no partial entries for a failed search
+// a client-side size limit below the match count must surface as resultCode
+// 4; the component returns no partial entries for a failed search
 $result:=$ldap.search($input.base; "(objectClass=inetOrgPerson)"; \
-	{scope: "sub"; attributes: ["dn"]})
-LdapDemoCheck($report; "server size limit surfaces as resultCode 4"; \
+	{scope: "sub"; attributes: ["dn"]; sizeLimit: 4})
+LdapDemoCheck($report; "size limit surfaces as resultCode 4"; \
 	(Not($result.ok)) & ($result.error.code="ldap") \
 	& ($result.error.resultCode=4); \
 	Demo_DescribeResult($result))
