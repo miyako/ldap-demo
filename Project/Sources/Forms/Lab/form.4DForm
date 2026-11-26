@@ -1,0 +1,291 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 900,
+	"windowMinHeight": 640,
+	"windowMaxWidth": 1100,
+	"windowMaxHeight": 800,
+	"width": 900,
+	"height": 640,
+	"rightMargin": 16,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad",
+		"onClick"
+	],
+	"windowTitle": "Offline Lab",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"hdrTitle": {
+					"type": "text",
+					"text": "Offline Lab — the component's text tools, no server involved",
+					"top": 12,
+					"left": 16,
+					"width": 700,
+					"height": 24,
+					"fontSize": 18,
+					"fontWeight": "bold"
+				},
+				"subTitle": {
+					"type": "text",
+					"text": "escapeFilter, escapeDN, buildDN and parseDN run without connecting; version() reports the bundled CLI.",
+					"top": 40,
+					"left": 16,
+					"width": 760,
+					"height": 18,
+					"fontSize": 12
+				},
+				"statusText": {
+					"type": "input",
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"top": 62,
+					"left": 16,
+					"width": 760,
+					"height": 20
+				},
+				"quit": {
+					"type": "button",
+					"text": "Quit",
+					"top": 12,
+					"left": 800,
+					"width": 84,
+					"height": 24
+				},
+				"grpVersion": {
+					"type": "groupBox",
+					"text": "Versions",
+					"top": 92,
+					"left": 16,
+					"width": 420,
+					"height": 100
+				},
+				"btnVersion": {
+					"type": "button",
+					"text": "Report versions",
+					"top": 116,
+					"left": 32,
+					"width": 160,
+					"height": 24
+				},
+				"versionText": {
+					"type": "input",
+					"dataSource": "Form.versionText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 116,
+					"left": 200,
+					"width": 220,
+					"height": 64
+				},
+				"grpEscape": {
+					"type": "groupBox",
+					"text": "Escaping — the same value, escaped for two grammars",
+					"top": 92,
+					"left": 452,
+					"width": 420,
+					"height": 160
+				},
+				"lblRaw": {
+					"type": "text",
+					"text": "Raw value",
+					"top": 118,
+					"left": 468,
+					"width": 70,
+					"height": 18
+				},
+				"inputRaw": {
+					"type": "input",
+					"dataSource": "Form.raw",
+					"dataSourceTypeHint": "text",
+					"top": 116,
+					"left": 546,
+					"width": 300,
+					"height": 22
+				},
+				"btnEscape": {
+					"type": "button",
+					"text": "Escape it",
+					"top": 146,
+					"left": 546,
+					"width": 120,
+					"height": 24
+				},
+				"btnNasty": {
+					"type": "button",
+					"text": "Nasty preset",
+					"top": 146,
+					"left": 674,
+					"width": 120,
+					"height": 24
+				},
+				"escapeText": {
+					"type": "input",
+					"dataSource": "Form.escapeText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 180,
+					"left": 468,
+					"width": 388,
+					"height": 60
+				},
+				"grpDN": {
+					"type": "groupBox",
+					"text": "DN building and parsing",
+					"top": 268,
+					"left": 16,
+					"width": 420,
+					"height": 200
+				},
+				"lblTemplate": {
+					"type": "text",
+					"text": "Template",
+					"top": 294,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputTemplate": {
+					"type": "input",
+					"dataSource": "Form.template",
+					"dataSourceTypeHint": "text",
+					"top": 292,
+					"left": 110,
+					"width": 310,
+					"height": 22
+				},
+				"lblArgCn": {
+					"type": "text",
+					"text": "{cn} value",
+					"top": 324,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputArgCn": {
+					"type": "input",
+					"dataSource": "Form.argCn",
+					"dataSourceTypeHint": "text",
+					"top": 322,
+					"left": 110,
+					"width": 310,
+					"height": 22
+				},
+				"btnBuild": {
+					"type": "button",
+					"text": "Build DN",
+					"top": 352,
+					"left": 110,
+					"width": 120,
+					"height": 24
+				},
+				"lblParseDn": {
+					"type": "text",
+					"text": "DN to parse",
+					"top": 392,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputParse": {
+					"type": "input",
+					"dataSource": "Form.parseDn",
+					"dataSourceTypeHint": "text",
+					"top": 390,
+					"left": 110,
+					"width": 310,
+					"height": 22
+				},
+				"btnParse": {
+					"type": "button",
+					"text": "Parse DN",
+					"top": 420,
+					"left": 110,
+					"width": 120,
+					"height": 24
+				},
+				"dnText": {
+					"type": "input",
+					"dataSource": "Form.dnText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 452,
+					"left": 32,
+					"width": 388,
+					"height": 100
+				},
+				"grpInject": {
+					"type": "groupBox",
+					"text": "Why templates matter — an LDAP injection attempt",
+					"top": 268,
+					"left": 452,
+					"width": 420,
+					"height": 200
+				},
+				"injectNote": {
+					"type": "text",
+					"text": "Typed by an attacker into a search field:\n*)(uid=*))((|(\n\nConcatenated into a filter this breaks out of the parentheses. Passed as a template {arg}, the component escapes every special character, so the filter stays one comparison.",
+					"top": 292,
+					"left": 468,
+					"width": 388,
+					"height": 88,
+					"fontSize": 11
+				},
+				"btnInject": {
+					"type": "button",
+					"text": "Escape the payload",
+					"top": 388,
+					"left": 468,
+					"width": 180,
+					"height": 24
+				},
+				"injectText": {
+					"type": "input",
+					"dataSource": "Form.injectText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 420,
+					"left": 468,
+					"width": 388,
+					"height": 36
+				},
+				"grpLabLog": {
+					"type": "groupBox",
+					"text": "Lab log",
+					"top": 480,
+					"left": 16,
+					"width": 868,
+					"height": 130
+				},
+				"labLog": {
+					"type": "input",
+					"dataSource": "Form.log",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 504,
+					"left": 32,
+					"width": 836,
+					"height": 96
+				}
+			}
+		}
+	]
+}

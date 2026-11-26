@@ -1,0 +1,478 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1000,
+	"windowMinHeight": 800,
+	"windowMaxWidth": 1200,
+	"windowMaxHeight": 900,
+	"width": 1000,
+	"height": 800,
+	"rightMargin": 16,
+	"bottomMargin": 20,
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onClick"
+	],
+	"windowTitle": "LDAP Explorer",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"hdrTitle": {
+					"type": "text",
+					"text": "LDAP Explorer — cs.ldap.LDAP against a local fixture directory",
+					"top": 12,
+					"left": 16,
+					"width": 760,
+					"height": 24,
+					"fontSize": 18,
+					"fontWeight": "bold"
+				},
+				"subTitle": {
+					"type": "text",
+					"text": "The fixture (tools/ldap-fixture) is a real LDAP v3 server on localhost. Nothing here needs a corporate network.",
+					"top": 40,
+					"left": 16,
+					"width": 860,
+					"height": 18,
+					"fontSize": 12
+				},
+				"statusText": {
+					"type": "input",
+					"dataSource": "Form.statusText",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"hideFocusRing": true,
+					"borderStyle": "none",
+					"top": 62,
+					"left": 16,
+					"width": 860,
+					"height": 20
+				},
+				"quit": {
+					"type": "button",
+					"text": "Quit",
+					"top": 12,
+					"left": 900,
+					"width": 84,
+					"height": 24
+				},
+				"grpConnection": {
+					"type": "groupBox",
+					"text": "Connection — every field is editable, nothing is hidden",
+					"top": 92,
+					"left": 16,
+					"width": 480,
+					"height": 168
+				},
+				"lblUri": {
+					"type": "text",
+					"text": "URI",
+					"top": 118,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"dropUri": {
+					"type": "dropdown",
+					"dataSource": "Form.dropUri",
+					"dataSourceTypeHint": "object",
+					"top": 116,
+					"left": 110,
+					"width": 200,
+					"height": 22
+				},
+				"lblBase": {
+					"type": "text",
+					"text": "Base DN",
+					"top": 148,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputBase": {
+					"type": "input",
+					"dataSource": "Form.base",
+					"dataSourceTypeHint": "text",
+					"top": 146,
+					"left": 110,
+					"width": 370,
+					"height": 22
+				},
+				"lblBind": {
+					"type": "text",
+					"text": "Bind DN",
+					"top": 178,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputBind": {
+					"type": "input",
+					"dataSource": "Form.bindDN",
+					"dataSourceTypeHint": "text",
+					"top": 176,
+					"left": 110,
+					"width": 370,
+					"height": 22
+				},
+				"lblPassword": {
+					"type": "text",
+					"text": "Password",
+					"top": 208,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputPassword": {
+					"type": "input",
+					"dataSource": "Form.password",
+					"dataSourceTypeHint": "text",
+					"password": true,
+					"top": 206,
+					"left": 110,
+					"width": 180,
+					"height": 22
+				},
+				"lblCa": {
+					"type": "text",
+					"text": "CA cert",
+					"top": 238,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputCa": {
+					"type": "input",
+					"dataSource": "Form.caCert",
+					"dataSourceTypeHint": "text",
+					"top": 236,
+					"left": 110,
+					"width": 370,
+					"height": 22
+				},
+				"btnProbe": {
+					"type": "button",
+					"text": "Probe (TLS + RootDSE)",
+					"top": 268,
+					"left": 32,
+					"width": 180,
+					"height": 24
+				},
+				"btnWhoami": {
+					"type": "button",
+					"text": "Who am I?",
+					"top": 268,
+					"left": 220,
+					"width": 120,
+					"height": 24
+				},
+				"grpSearch": {
+					"type": "groupBox",
+					"text": "Search",
+					"top": 92,
+					"left": 512,
+					"width": 472,
+					"height": 240
+				},
+				"lblFilter": {
+					"type": "text",
+					"text": "Filter",
+					"top": 118,
+					"left": 528,
+					"width": 60,
+					"height": 18
+				},
+				"inputFilter": {
+					"type": "input",
+					"dataSource": "Form.filter",
+					"dataSourceTypeHint": "text",
+					"top": 116,
+					"left": 596,
+					"width": 370,
+					"height": 22
+				},
+				"lblScope": {
+					"type": "text",
+					"text": "Scope",
+					"top": 148,
+					"left": 528,
+					"width": 60,
+					"height": 18
+				},
+				"dropScope": {
+					"type": "dropdown",
+					"dataSource": "Form.dropScope",
+					"dataSourceTypeHint": "object",
+					"top": 146,
+					"left": 596,
+					"width": 110,
+					"height": 22
+				},
+				"lblLimit": {
+					"type": "text",
+					"text": "Size limit",
+					"top": 178,
+					"left": 528,
+					"width": 60,
+					"height": 18
+				},
+				"inputLimit": {
+					"type": "input",
+					"dataSource": "Form.sizeLimit",
+					"dataSourceTypeHint": "text",
+					"top": 176,
+					"left": 596,
+					"width": 60,
+					"height": 22
+				},
+				"btnSearch": {
+					"type": "button",
+					"text": "Search",
+					"top": 206,
+					"left": 596,
+					"width": 100,
+					"height": 24
+				},
+				"resultsText": {
+					"type": "input",
+					"dataSource": "Form.results",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 238,
+					"left": 528,
+					"width": 440,
+					"height": 84
+				},
+				"grpWrite": {
+					"type": "groupBox",
+					"text": "Write operations — refused while anonymous",
+					"top": 300,
+					"left": 16,
+					"width": 480,
+					"height": 226
+				},
+				"lblDn": {
+					"type": "text",
+					"text": "DN",
+					"top": 326,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputDn": {
+					"type": "input",
+					"dataSource": "Form.dn",
+					"dataSourceTypeHint": "text",
+					"top": 324,
+					"left": 110,
+					"width": 370,
+					"height": 22
+				},
+				"lblAttr": {
+					"type": "text",
+					"text": "Attribute",
+					"top": 356,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputAttr": {
+					"type": "input",
+					"dataSource": "Form.attr",
+					"dataSourceTypeHint": "text",
+					"top": 354,
+					"left": 110,
+					"width": 150,
+					"height": 22
+				},
+				"lblValue": {
+					"type": "text",
+					"text": "Value",
+					"top": 386,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputValue": {
+					"type": "input",
+					"dataSource": "Form.value",
+					"dataSourceTypeHint": "text",
+					"top": 384,
+					"left": 110,
+					"width": 370,
+					"height": 22
+				},
+				"lblRdn": {
+					"type": "text",
+					"text": "New RDN",
+					"top": 416,
+					"left": 32,
+					"width": 70,
+					"height": 18
+				},
+				"inputRdn": {
+					"type": "input",
+					"dataSource": "Form.newRdn",
+					"dataSourceTypeHint": "text",
+					"top": 414,
+					"left": 110,
+					"width": 370,
+					"height": 22
+				},
+				"btnAdd": {
+					"type": "button",
+					"text": "Add",
+					"top": 444,
+					"left": 32,
+					"width": 80,
+					"height": 24
+				},
+				"btnModify": {
+					"type": "button",
+					"text": "Modify",
+					"top": 444,
+					"left": 120,
+					"width": 80,
+					"height": 24
+				},
+				"btnRename": {
+					"type": "button",
+					"text": "Rename",
+					"top": 444,
+					"left": 208,
+					"width": 80,
+					"height": 24
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "Delete",
+					"top": 444,
+					"left": 296,
+					"width": 80,
+					"height": 24
+				},
+				"btnCompare": {
+					"type": "button",
+					"text": "Compare",
+					"top": 444,
+					"left": 384,
+					"width": 90,
+					"height": 24
+				},
+				"btnPasswd": {
+					"type": "button",
+					"text": "Change password (refused by policy)",
+					"top": 478,
+					"left": 32,
+					"width": 280,
+					"height": 24
+				},
+				"grpAtlas": {
+					"type": "groupBox",
+					"text": "Failure atlas — every case classifies, the connection stays usable",
+					"top": 340,
+					"left": 512,
+					"width": 472,
+					"height": 186
+				},
+				"errUsage": {
+					"type": "button",
+					"text": "Broken filter (usage)",
+					"top": 366,
+					"left": 528,
+					"width": 220,
+					"height": 22
+				},
+				"errConnection": {
+					"type": "button",
+					"text": "Dead port (connection)",
+					"top": 366,
+					"left": 756,
+					"width": 220,
+					"height": 22
+				},
+				"errAuth": {
+					"type": "button",
+					"text": "Wrong password (49)",
+					"top": 394,
+					"left": 528,
+					"width": 220,
+					"height": 22
+				},
+				"errRights": {
+					"type": "button",
+					"text": "Anonymous add (50)",
+					"top": 394,
+					"left": 756,
+					"width": 220,
+					"height": 22
+				},
+				"errExists": {
+					"type": "button",
+					"text": "Add existing (68)",
+					"top": 422,
+					"left": 528,
+					"width": 220,
+					"height": 22
+				},
+				"errLimit": {
+					"type": "button",
+					"text": "Server size limit (4)",
+					"top": 422,
+					"left": 756,
+					"width": 220,
+					"height": 22
+				},
+				"atlasText": {
+					"type": "input",
+					"dataSource": "Form.atlas",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 452,
+					"left": 528,
+					"width": 440,
+					"height": 64
+				},
+				"grpLog": {
+					"type": "groupBox",
+					"text": "Operation log",
+					"top": 536,
+					"left": 16,
+					"width": 968,
+					"height": 224
+				},
+				"logText": {
+					"type": "input",
+					"dataSource": "Form.log",
+					"dataSourceTypeHint": "text",
+					"enterable": false,
+					"multiline": "yes",
+					"top": 560,
+					"left": 32,
+					"width": 936,
+					"height": 190
+				},
+				"btnClear": {
+					"type": "button",
+					"text": "Clear log",
+					"top": 768,
+					"left": 16,
+					"width": 120,
+					"height": 24
+				}
+			}
+		}
+	]
+}

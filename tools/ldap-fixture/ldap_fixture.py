@@ -886,7 +886,10 @@ def make_certificate(directory: Path) -> Path:
         ["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
          "-keyout", str(key), "-out", str(cert), "-days", "30",
          "-subj", subject,
-         "-addext", "subjectAltName=DNS:localhost,IP:127.0.0.1"],
+         "-addext", "subjectAltName=DNS:localhost,IP:127.0.0.1",
+         "-addext", "basicConstraints=critical,CA:FALSE",
+         "-addext", "keyUsage=digitalSignature,keyEncipherment",
+         "-addext", "extendedKeyUsage=serverAuth"],
         check=True, capture_output=True)
     return cert
 
@@ -967,21 +970,6 @@ def main() -> int:
     finally:
         pid_file.unlink(missing_ok=True)
     return 0
-
-
-if __name__ == "__main__":
-    main()
-
-
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Local LDAP fixture for ldap-demo")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--plain-port", type=int, default=LDAP_PORT_PLAIN)
-    parser.add_argument("--tls-port", type=int, default=LDAP_PORT_TLS)
-    parser.add_argument("--status", help="write a status JSON to this path")
-    parser.add_argument("--stop", action="store_true", help="stop a running fixture")
-    options = parser.parse_args()
-    raise SystemExit("not implemented yet")
 
 
 if __name__ == "__main__":
