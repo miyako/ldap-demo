@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="ldap-demo" uuid="9C2A5F5E-8B1F-4E9A-9C1D-3A6B5D7E2F11" collation_locale="en-gb">
+</base>

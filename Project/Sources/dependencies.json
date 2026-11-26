@@ -1,0 +1,9 @@
+{
+	"version": 2100,
+	"dependencies": {
+		"ldap": {
+			"github": "miyako/ldap",
+			"version": "0.1.4"
+		}
+	}
+}
